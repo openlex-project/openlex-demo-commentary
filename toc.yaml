@@ -1,0 +1,49 @@
+contents:
+  - file: vorwort.md
+    title: Vorwort
+    frontmatter: true
+
+  - file: vorbem-1-4.md
+    title: "Vorbemerkungen zu Art. 1–4"
+    author:
+      name: Max Mustermann
+      orcid: "0000-0000-0000-0000"
+    provisions: [1, 2, 3, 4]
+
+  - file: art-1.md
+    title: "Art. 1 – Gegenstand und Ziele"
+    author: Max Mustermann
+    provisions: [1]
+    related:
+      - dsgvo/2
+
+  - file: art-2.md
+    title: "Art. 2 – Sachlicher Anwendungsbereich"
+    author:
+      name: Erika Musterfrau
+      orcid: "0000-0000-0000-0001"
+    provisions: [2]
+
+  - file: art-3.md
+    title: "Art. 3 – Räumlicher Anwendungsbereich"
+    author: Max Mustermann
+    provisions: [3]
+
+  - file: art-4.md
+    title: "Art. 4 – Begriffsbestimmungen"
+    author: Erika Musterfrau
+    provisions: [4]
+    children:
+      - file: art-4-nr-1.md
+        title: "Nr. 1 – Personenbezogene Daten"
+      - file: art-4-nr-2.md
+        title: "Nr. 2 – Verarbeitung"
+      - file: art-4-nr-7.md
+        title: "Nr. 7 – Verantwortlicher"
+
+  - file: art-5.md
+    title: "Art. 5 – Grundsätze für die Verarbeitung personenbezogener Daten"
+    author: Max Mustermann
+    provisions: [5]
+    related:
+      - dsgvo/6

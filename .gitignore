@@ -1,0 +1,17 @@
+output/
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.idx
+*.ilg
+*.ind
+*.toc
+*.out
+*.xdv
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+.DS_Store

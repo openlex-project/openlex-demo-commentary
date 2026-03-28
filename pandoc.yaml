@@ -1,0 +1,51 @@
+# OpenLex Pandoc defaults
+# input-files are NOT listed here — derived from toc.yaml via Makefile (SSOT)
+
+# Metadata (TODO: derive from meta.yaml in Makefile)
+metadata:
+  title: "OpenCommentary DSGVO"
+  author: "Fabian Schmieder (Hrsg.)"
+
+listings: true
+top-level-division: chapter
+number-sections: true
+metadata-files:
+  - meta.yaml
+
+# Output
+output-file: output/book.pdf
+
+# Filters (order matters)
+filters:
+  - pandoc/filters/frontmatter.lua
+  - pandoc/filters/numbering.lua
+  - pandoc/filters/glossary.lua
+  - pandoc/filters/xref.lua
+  - pandoc/filters/index.lua
+  - pandoc/filters/rn.lua
+  - pandoc/filters/directives.lua
+  - pandoc/filters/strip-urls.lua
+  - citeproc
+  - pandoc/filters/table.lua
+  - pandoc/filters/nbsp.lua
+  - pandoc/filters/split-bib.lua
+
+# Bibliography
+csl: jura.csl
+bibliography: references.yaml
+
+# Template
+template: pandoc/templates/openlex-book.tex
+
+# PDF engine
+pdf-engine: latexmk
+pdf-engine-opts:
+  - "-xelatex"
+  - "-shell-escape"
+
+# Resource paths
+resource-path:
+  - .
+  - ./content
+  - ./pandoc/fonts
+  - ./pandoc/templates

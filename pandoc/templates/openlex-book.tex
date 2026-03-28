@@ -1,0 +1,113 @@
+%% openlex-book.tex
+%% OpenLex book template for Pandoc workflow.
+%% Based on De Gruyter book layout. Fonts: De Gruyter Sans/Serif (OFL).
+%%
+%% Usage:
+%%    pandoc input.md --template=openlex-book.tex --pdf-engine=xelatex -o output.pdf
+
+\documentclass[openany,ngerman]{book}
+
+\RequirePackage[no-math]{fontspec}[2017/03/31]
+\usepackage[small]{pandoc/templates/openlex}
+\usepackage{microtype}
+
+%% --- Pandoc requirements ---
+\usepackage{babel}
+\usepackage{graphicx}
+\usepackage{longtable,booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+%% --- Margin numbers ---
+\newcommand{\rn}[1]{\noindent\llap{\makebox[1.5em][r]{\textsf{\scriptsize\textbf{#1}}}\kern0.5em}\hspace{\parindent}\ignorespaces}
+
+% Pandoc 3.0 added \pandocbounded for images
+\ifdefined\pandocbounded\else
+  \newsavebox{\pandocboundedbox}
+  \newcommand{\pandocbounded}[1]{%
+    \sbox{\pandocboundedbox}{#1}%
+    \ifdim\wd\pandocboundedbox>\linewidth
+      \resizebox{\linewidth}{!}{\usebox{\pandocboundedbox}}%
+    \else
+      \usebox{\pandocboundedbox}%
+    \fi
+  }
+\fi
+
+%% --- Citeproc support ---
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2]
+ {\begin{list}{}{%
+  \setlength{\itemindent}{-1.5em}
+  \setlength{\leftmargin}{1.5em}
+  \setlength{\parsep}{0pt}
+  \setlength{\itemsep}{\parsep}%
+  \renewcommand{\makelabel}[1]{}}}
+ {\end{list}}
+\newcommand{\CSLBlock}[1]{\hfill\break#1\hfill\break}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\newcommand{\citeproc}[2]{#2}
+\let\citeproctext\relax
+
+$if(highlighting-macros)$
+$highlighting-macros$
+$endif$
+
+%% --- Header includes from YAML/Markdown ---
+$for(header-includes)$
+$header-includes$
+$endfor$
+
+%% --- Title page setup (uses openlex.sty \maketitle) ---
+$if(title)$
+  \title{$title$}
+$endif$
+$if(subtitle)$
+  \subtitle{$subtitle$}
+$endif$
+$if(author)$
+  \author{$for(author)$$author$$sep$, $endfor$}
+$elseif(editors)$
+  \author{$for(editors)$$editors.name$$sep$ \and $endfor$\newline{\normalsize (Hrsg.)}}
+$endif$
+
+%% Placeholder publisher logo
+\publisherlogo{openlex-logo}
+
+%% Impressum / Bibliografische Angaben
+$if(isbn)$
+  \isbn{$isbn$}
+$endif$
+$if(edition)$
+  \edition{$edition$}
+$endif$
+$if(copyrightyear)$
+  \copyrightyear{$copyrightyear$}
+$else$
+  \copyrightyear{\the\year}
+$endif$
+$if(editors)$
+  \authorinfo{$for(editors)$$editors.name$$if(editors.affiliation)$, $editors.affiliation$$endif$$sep$\newline $endfor$}
+$endif$
+\typesetter{\LaTeX}
+
+\begin{document}
+\frontmatter
+\maketitle
+$if(frontmatter-content)$
+$frontmatter-content$
+$endif$
+\tableofcontents
+\mainmatter
+
+$body$
+
+\backmatter
+
+\end{document}

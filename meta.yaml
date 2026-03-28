@@ -1,0 +1,20 @@
+slug: "oc-dsgvo"
+type: "book"
+title: "OpenCommentary DSGVO"
+title_short: "OC-DSGVO"
+subtitle: "Datenschutz-Grundverordnung"
+lang: "de"
+translations: ["en"]
+license: "CC-BY-SA-4.0"
+numbering: "commentary"
+csl: "jura.csl"
+bibliography: "references.yaml"
+comments_on: "dsgvo"
+feedback: true
+isbn: "000-0-00-000000-0"
+edition: "1. Auflage"
+copyrightyear: "2026"
+editors:
+  - name: "Max Mustermann"
+    affiliation: "Hochschule Musterstadt"
+    orcid: "0000-0000-0000-0000"
